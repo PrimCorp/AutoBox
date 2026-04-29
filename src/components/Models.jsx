@@ -56,11 +56,19 @@ function Models() {
                 {model.outlets[0]}–{model.outlets[model.outlets.length - 1]} salidas
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                <div style={{ fontSize: '0.68rem', color: 'var(--gris)', textTransform: 'uppercase', letterSpacing: '1px' }}>Desde</div>
-                <div style={{ fontFamily: "'Black Ops One', cursive", fontSize: '1.7rem', background: 'linear-gradient(120deg, var(--azul), var(--verde))', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-                  ${minPrice(model)}
-                </div>
-              </div>
+  {key !== 'premium' ? (
+    <>
+      <div style={{ fontSize: '0.68rem', color: 'var(--gris)', textTransform: 'uppercase', letterSpacing: '1px' }}>Desde</div>
+      <div style={{ fontFamily: "'Black Ops One', cursive", fontSize: '1.7rem', background: 'linear-gradient(120deg, var(--azul), var(--verde))', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+        ${minPrice(model)}
+      </div>
+    </>
+  ) : (
+    <div style={{ fontSize: '0.85rem', color: 'var(--amarillo)', fontWeight: 700 }}>
+      Cotización a medida
+    </div>
+  )}
+</div>
             </div>
           ))}
         </div>

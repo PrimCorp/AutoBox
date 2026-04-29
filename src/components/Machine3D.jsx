@@ -256,7 +256,7 @@ group.add(logoMesh)
     <div>
       <canvas ref={canvasRef} style={{
         width: '100%', height: `${height}px`, borderRadius: small ? '10px' : '16px',
-        background: 'radial-gradient(ellipse at center, #0a0a1a, #040408)',
+        background: '#f0f4f8',
         border: '1px solid var(--borde)', cursor: 'grab', display: 'block',
         marginBottom: small ? '20px' : '0'
       }} />

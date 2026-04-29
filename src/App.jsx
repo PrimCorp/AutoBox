@@ -1,36 +1,50 @@
-import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import Models from './components/Models'
-import Configurator from './components/Configurator'
+import { HashRouter, Routes, Route, NavLink } from 'react-router-dom'
+import Inicio from './pages/Inicio'
+import Modelos from './pages/Modelos'
+import Cotizar from './pages/Cotizar'
+import Galeria from './pages/Galeria'
 import './styles/global.css'
 
-function Stats() {
+function Navbar() {
+  const linkStyle = ({ isActive }) => ({
+    color: isActive ? 'var(--azul)' : '#1a202c',
+    textDecoration: 'none',
+    fontSize: '0.78rem',
+    fontWeight: 700,
+    letterSpacing: '2px',
+    textTransform: 'uppercase',
+    borderBottom: isActive ? '2px solid var(--azul)' : '2px solid transparent',
+    paddingBottom: '2px',
+    transition: 'all 0.3s'
+  })
+
   return (
-    <div style={{
-      position: 'relative', zIndex: 1,
-      display: 'flex', justifyContent: 'center',
-      borderTop: '1px solid var(--borde)', borderBottom: '1px solid var(--borde)',
-      flexWrap: 'wrap'
+    <nav style={{
+      position: 'fixed', top: 0, left: 0, right: 0, zIndex: 200,
+      display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+      padding: '16px 48px',
+      background: 'rgba(255,255,255,0.95)',
+      backdropFilter: 'blur(24px)',
+      borderBottom: '1px solid var(--borde)',
+      boxShadow: '0 2px 12px rgba(0,0,0,0.08)'
     }}>
-      {[
-        { n: '3', l: 'Modelos' },
-        { n: '2', l: 'Sistemas' },
-        { n: '$200', l: 'Desde' },
-        { n: '24H', l: 'Atención' },
-      ].map(s => (
-        <div key={s.l} style={{
-          padding: '36px 48px', textAlign: 'center',
-          borderRight: '1px solid var(--borde)', flex: 1, minWidth: '150px'
+      <NavLink to="/" style={{ textDecoration: 'none' }}>
+        <div style={{
+          fontFamily: "'Black Ops One', cursive",
+          fontSize: '1.7rem', letterSpacing: '5px',
+          background: 'linear-gradient(120deg, var(--azul), var(--verde))',
+          WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent'
         }}>
-          <div style={{
-            fontFamily: "'Black Ops One', cursive", fontSize: '2.4rem',
-            background: 'linear-gradient(120deg, var(--azul), var(--verde))',
-            WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent'
-          }}>{s.n}</div>
-          <div style={{ color: 'var(--gris)', fontSize: '0.7rem', letterSpacing: '2px', textTransform: 'uppercase', marginTop: '5px' }}>{s.l}</div>
+          AUTOBOX
         </div>
-      ))}
-    </div>
+      </NavLink>
+      <div className="nav-links">
+        <NavLink to="/" style={linkStyle}>Inicio</NavLink>
+        <NavLink to="/modelos" style={linkStyle}>Modelos</NavLink>
+        <NavLink to="/cotizar" style={linkStyle}>Cotizar</NavLink>
+        <NavLink to="/galeria" style={linkStyle}>Galería</NavLink>
+      </div>
+    </nav>
   )
 }
 
@@ -47,7 +61,7 @@ function Footer() {
         marginBottom: '8px'
       }}>AUTOBOX</div>
       <div style={{ color: 'var(--gris)', fontSize: '0.75rem', letterSpacing: '1px' }}>
-        AutoBox-Máquinas dispensadoras Automaticas-QUITO ECUADOR
+        AutoBox · Máquinas dispensadoras automatizadas · Ecuador
       </div>
     </footer>
   )
@@ -55,16 +69,20 @@ function Footer() {
 
 function App() {
   return (
-    <>
+    <HashRouter>
       <div className="bg-layer" />
       <div className="grid-layer" />
       <Navbar />
-      <Hero />
-      <Stats />
-      <Models />
-      <Configurator />
+      <div style={{ paddingTop: '70px' }}>
+        <Routes>
+          <Route path="/" element={<Inicio />} />
+          <Route path="/modelos" element={<Modelos />} />
+          <Route path="/cotizar" element={<Cotizar />} />
+          <Route path="/galeria" element={<Galeria />} />
+        </Routes>
+      </div>
       <Footer />
-    </>
+    </HashRouter>
   )
 }
 

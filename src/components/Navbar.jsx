@@ -4,9 +4,10 @@ function Navbar() {
       position: 'fixed', top: 0, left: 0, right: 0, zIndex: 200,
       display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       padding: '16px 48px',
-      background: 'rgba(8,8,16,0.9)',
+      background: 'rgba(255,255,255,0.95)',
       backdropFilter: 'blur(24px)',
-      borderBottom: '1px solid var(--borde)'
+      borderBottom: '1px solid var(--borde)',
+      boxShadow: '0 2px 12px rgba(0,0,0,0.08)'
     }}>
       <div style={{
         fontFamily: "'Black Ops One', cursive",
@@ -16,15 +17,19 @@ function Navbar() {
       }}>
         AUTOBOX
       </div>
-      <div style={{ display: 'flex', gap: '32px' }}>
+      <div className="nav-links">
         <a href="#modelos" style={{
-          color: 'var(--gris)', textDecoration: 'none',
+          color: '#1a202c', textDecoration: 'none',
           fontSize: '0.78rem', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase'
         }}>Modelos</a>
         <a href="#configurador" style={{
-          color: 'var(--gris)', textDecoration: 'none',
+          color: '#1a202c', textDecoration: 'none',
           fontSize: '0.78rem', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase'
         }}>Cotizar</a>
+        <a href="#galeria" style={{
+          color: '#1a202c', textDecoration: 'none',
+          fontSize: '0.78rem', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase'
+        }}>Galería</a>
       </div>
     </nav>
   )

@@ -81,7 +81,7 @@ function ModalPersonalizada({ onClose }) {
       if (config.nota) txt += `\nNotas: ${config.nota}`
     }
 
-    const num = '+593994816398'
+    const num = '+593963924706'
     window.open(`https://wa.me/${num}?text=${encodeURIComponent(txt)}`, '_blank')
   }
 

@@ -31,12 +31,12 @@ function QuotePanel({ state, onNameChange, onPhoneChange, onMsgChange, clientNam
     txt += `- Sistema: ${state.sys === 'arduino' ? 'Microcontrolador' : 'PLC'}\n`
     txt += `- Precio: $${price}\n`
     if (clientMsg) txt += `\nNotas: ${clientMsg}`
-    const num = '+593994816398'
+    const num = '+593963924706'
     window.open(`https://wa.me/${num}?text=${encodeURIComponent(txt)}`, '_blank')
   }
 
   return (
-    <div style={{
+    <div className="quote-panel-sticky" style={{
       background: 'var(--card)', border: '1px solid var(--borde)',
       borderRadius: '16px', padding: '28px', position: 'sticky', top: '96px'
     }}>

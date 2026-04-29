@@ -31,7 +31,7 @@ function Configurator() {
       <h2 className="sec-title">Configura tu<br />Máquina Ideal</h2>
       <p className="sec-sub">Elige opciones, visualiza en 3D cómo queda y recibe tu cotización por WhatsApp.</p>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 400px', gap: '28px', alignItems: 'start' }}>
+      <div className="config-grid">
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
 
@@ -135,7 +135,7 @@ function Configurator() {
                         {disabled ? 'N/D' : `$${price}`}
                       </div>
                       <div style={{ fontSize: '0.68rem', color: 'var(--gris)', letterSpacing: '1px', marginTop: '4px' }}>
-                        {sys === 'arduino' ? 'Sin garantía' : 'Con garantía'}
+                        {sys === 'arduino' ? (priceRow?.arduino === 550 ? 'Garantía 6 meses' : 'Sin garantía') : 'Con garantía'}
                       </div>
                     </div>
                   )
