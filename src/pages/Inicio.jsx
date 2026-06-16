@@ -38,7 +38,7 @@ function Inicio() {
                 background: 'var(--verde)', boxShadow: '0 0 8px var(--verde)',
                 display: 'inline-block'
               }} />
-              Fabricación propia · Ecuador
+              · Ecuador
             </div>
 
             <h1 style={{
