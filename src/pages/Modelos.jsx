@@ -1,10 +1,17 @@
+import { useNavigate } from 'react-router-dom'
 import { MODELS } from '../data/prices'
 
 function Modelos() {
+  const navigate = useNavigate()
+
   const minPrice = (model) => {
     return Math.min(...Object.values(model.prices).flatMap(p =>
       Object.values(p).filter(v => v !== null)
     ))
+  }
+
+  function irACotizar(key) {
+    navigate('/cotizar', { state: { modeloInicial: key } })
   }
 
   return (
@@ -15,22 +22,24 @@ function Modelos() {
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '20px' }}>
         {Object.entries(MODELS).map(([key, model]) => (
-          <div key={key} style={{
-            background: 'var(--card)', border: '1px solid var(--borde)',
-            borderRadius: '14px', padding: '28px 24px',
-            transition: 'all 0.35s', cursor: 'default',
-            boxShadow: '0 2px 12px rgba(0,0,0,0.08)'
-          }}
-          onMouseEnter={e => {
-            e.currentTarget.style.transform = 'translateY(-7px)'
-            e.currentTarget.style.borderColor = 'rgba(0,153,204,0.4)'
-            e.currentTarget.style.boxShadow = '0 24px 60px rgba(0,0,0,0.15)'
-          }}
-          onMouseLeave={e => {
-            e.currentTarget.style.transform = 'translateY(0)'
-            e.currentTarget.style.borderColor = 'var(--borde)'
-            e.currentTarget.style.boxShadow = '0 2px 12px rgba(0,0,0,0.08)'
-          }}>
+          <div key={key}
+            onClick={() => irACotizar(key)}
+            style={{
+              background: 'var(--card)', border: '1px solid var(--borde)',
+              borderRadius: '14px', padding: '28px 24px',
+              transition: 'all 0.35s', cursor: 'pointer',
+              boxShadow: '0 2px 12px rgba(0,0,0,0.08)'
+            }}
+            onMouseEnter={e => {
+              e.currentTarget.style.transform = 'translateY(-7px)'
+              e.currentTarget.style.borderColor = 'rgba(0,153,204,0.4)'
+              e.currentTarget.style.boxShadow = '0 24px 60px rgba(0,0,0,0.15)'
+            }}
+            onMouseLeave={e => {
+              e.currentTarget.style.transform = 'translateY(0)'
+              e.currentTarget.style.borderColor = 'var(--borde)'
+              e.currentTarget.style.boxShadow = '0 2px 12px rgba(0,0,0,0.08)'
+            }}>
             <div style={{ fontSize: '2.2rem', marginBottom: '14px' }}>{model.icon}</div>
             <div style={{ fontFamily: "'Black Ops One', cursive", fontSize: '1.15rem', letterSpacing: '1px', marginBottom: '8px' }}>
               {model.name}
@@ -66,6 +75,17 @@ function Modelos() {
                   Cotización a medida
                 </div>
               )}
+            </div>
+
+            {/* BOTÓN COTIZAR */}
+            <div style={{
+              marginTop: '16px', padding: '10px',
+              background: 'linear-gradient(120deg, var(--azul), var(--verde))',
+              borderRadius: '8px', textAlign: 'center',
+              color: 'white', fontWeight: 700, fontSize: '0.82rem',
+              letterSpacing: '1px'
+            }}>
+              Cotizar este modelo →
             </div>
           </div>
         ))}

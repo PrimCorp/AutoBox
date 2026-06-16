@@ -3,8 +3,8 @@ import { MODELS } from '../data/prices'
 import QuotePanel from './QuotePanel'
 import ModalPersonalizada from './ModalPersonalizada'
 
-function Configurator() {
-  const [state, setState] = useState({ model: null, outlets: null, sys: null })
+function Configurator({ modeloInicial = null }) {
+  const [state, setState] = useState({ model: modeloInicial, outlets: null, sys: null })
   const [clientName, setClientName] = useState('')
   const [clientPhone, setClientPhone] = useState('')
   const [clientMsg, setClientMsg] = useState('')
@@ -36,52 +36,72 @@ function Configurator() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
 
           {/* PASO 1 */}
-          <StepBox number={1} title="Modelo" sub="Elige según la cantidad de productos">
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
-              {Object.entries(MODELS).filter(([key]) => key !== 'premium').map(([key, m]) => (
-                <div key={key} onClick={() => pickModel(key)}
-                  style={{
-                    background: 'rgba(255,255,255,0.02)',
-                    border: `2px solid ${state.model === key ? 'var(--azul)' : 'var(--borde)'}`,
-                    borderRadius: '10px', padding: '16px 14px', cursor: 'pointer',
-                    transition: 'all 0.3s', position: 'relative',
-                    ...(state.model === key && { background: 'rgba(0,200,255,0.06)', boxShadow: '0 0 20px rgba(0,200,255,0.1)' })
-                  }}>
-                  {state.model === key && (
-                    <div style={{
-                      position: 'absolute', top: 8, right: 8,
-                      width: 18, height: 18, borderRadius: '50%',
-                      background: 'var(--azul)', color: 'var(--negro)',
-                      fontSize: '0.6rem', fontWeight: 900,
-                      display: 'flex', alignItems: 'center', justifyContent: 'center'
-                    }}>✓</div>
-                  )}
-                  <div style={{ fontSize: '1.6rem', marginBottom: '6px' }}>{m.icon}</div>
-                  <div style={{ fontWeight: 700, fontSize: '0.85rem' }}>{m.name}</div>
+          {!modeloInicial ? (
+            <StepBox number={1} title="Modelo" sub="Elige según la cantidad de productos">
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                {Object.entries(MODELS).filter(([key]) => key !== 'premium').map(([key, m]) => (
+                  <div key={key} onClick={() => pickModel(key)}
+                    style={{
+                      background: 'rgba(255,255,255,0.02)',
+                      border: `2px solid ${state.model === key ? 'var(--azul)' : 'var(--borde)'}`,
+                      borderRadius: '10px', padding: '16px 14px', cursor: 'pointer',
+                      transition: 'all 0.3s', position: 'relative',
+                      ...(state.model === key && { background: 'rgba(0,200,255,0.06)', boxShadow: '0 0 20px rgba(0,200,255,0.1)' })
+                    }}>
+                    {state.model === key && (
+                      <div style={{
+                        position: 'absolute', top: 8, right: 8,
+                        width: 18, height: 18, borderRadius: '50%',
+                        background: 'var(--azul)', color: 'var(--negro)',
+                        fontSize: '0.6rem', fontWeight: 900,
+                        display: 'flex', alignItems: 'center', justifyContent: 'center'
+                      }}>✓</div>
+                    )}
+                    <div style={{ fontSize: '1.6rem', marginBottom: '6px' }}>{m.icon}</div>
+                    <div style={{ fontWeight: 700, fontSize: '0.85rem' }}>{m.name}</div>
+                    <div style={{ color: 'var(--gris)', fontSize: '0.7rem', marginTop: '3px' }}>
+                      {m.outlets[0]}-{m.outlets[m.outlets.length - 1]} salidas · {m.medidas}
+                    </div>
+                  </div>
+                ))}
+
+                {/* PERSONALIZADA */}
+                <div onClick={() => setShowModal(true)} style={{
+                  background: 'rgba(255,215,0,0.04)',
+                  border: '2px solid rgba(255,215,0,0.3)',
+                  borderRadius: '10px', padding: '16px 14px', cursor: 'pointer',
+                  transition: 'all 0.3s', gridColumn: '1 / -1'
+                }}
+                onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--amarillo)'}
+                onMouseLeave={e => e.currentTarget.style.borderColor = 'rgba(255,215,0,0.3)'}
+                >
+                  <div style={{ fontSize: '1.6rem', marginBottom: '6px' }}>🏭</div>
+                  <div style={{ fontWeight: 700, fontSize: '0.85rem', color: 'var(--amarillo)' }}>PERSONALIZADA</div>
                   <div style={{ color: 'var(--gris)', fontSize: '0.7rem', marginTop: '3px' }}>
-                    {m.outlets[0]}-{m.outlets[m.outlets.length - 1]} salidas · {m.medidas}
+                    Medidas custom · Pantalla opcional · Configura a tu medida
                   </div>
                 </div>
-              ))}
-
-              {/* PERSONALIZADA */}
-              <div onClick={() => setShowModal(true)} style={{
-                background: 'rgba(255,215,0,0.04)',
-                border: '2px solid rgba(255,215,0,0.3)',
-                borderRadius: '10px', padding: '16px 14px', cursor: 'pointer',
-                transition: 'all 0.3s', gridColumn: '1 / -1'
-              }}
-              onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--amarillo)'}
-              onMouseLeave={e => e.currentTarget.style.borderColor = 'rgba(255,215,0,0.3)'}
-              >
-                <div style={{ fontSize: '1.6rem', marginBottom: '6px' }}>🏭</div>
-                <div style={{ fontWeight: 700, fontSize: '0.85rem', color: 'var(--amarillo)' }}>PERSONALIZADA</div>
-                <div style={{ color: 'var(--gris)', fontSize: '0.7rem', marginTop: '3px' }}>
-                  Medidas custom · Pantalla opcional · Configura a tu medida
-                </div>
               </div>
+            </StepBox>
+          ) : (
+            <div style={{
+              background: 'var(--card)', border: '2px solid var(--azul)',
+              borderRadius: '14px', padding: '26px',
+              display: 'flex', alignItems: 'center', gap: '16px'
+            }}>
+              <div style={{ fontSize: '2rem' }}>{MODELS[modeloInicial].icon}</div>
+              <div>
+                <div style={{ fontWeight: 900, fontSize: '1.1rem' }}>{MODELS[modeloInicial].name}</div>
+                <div style={{ color: 'var(--gris)', fontSize: '0.8rem' }}>{MODELS[modeloInicial].medidas}</div>
+              </div>
+              <div style={{
+                marginLeft: 'auto', background: 'var(--azul)', color: 'white',
+                borderRadius: '6px', padding: '4px 10px', fontSize: '0.7rem', fontWeight: 700
+              }}>Seleccionado ✓</div>
             </div>
-          </StepBox>
+          )}
+
+              
 
           {/* PASO 2 */}
           <StepBox number={2} title="Salidas de dispensado" sub="Cada salida es un producto o precio diferente">
@@ -118,7 +138,7 @@ function Configurator() {
             {state.outlets ? (
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                 {model.systems.map(sys => {
-                  const price = sys === 'arduino' ? priceRow?.arduino : priceRow?.plc
+                  const price = priceRow?.[sys]
                   const disabled = price === null || price === undefined
                   return (
                     <div key={sys} onClick={() => !disabled && pickSys(sys)} style={{
@@ -129,13 +149,13 @@ function Configurator() {
                       ...(state.sys === sys && { boxShadow: '0 0 20px rgba(0,255,170,0.08)' })
                     }}>
                       <div style={{ fontWeight: 700, fontSize: '0.95rem', marginBottom: '6px' }}>
-                        {sys === 'arduino' ? '⚡ Microcontrolador' : '🔧 PLC'}
+                        {sys === 'arduino' ? '⚡ Microcontrolador' : sys === 'plc' ? '🔧 PLC' : sys === 'estandar' ? '⚡ Controlador Estándar' : '🔧 Controlador Pro'}
                       </div>
                       <div style={{ fontFamily: "'Black Ops One', cursive", fontSize: '1.4rem', color: 'var(--verde)', lineHeight: 1 }}>
                         {disabled ? 'N/D' : `$${price}`}
                       </div>
                       <div style={{ fontSize: '0.68rem', color: 'var(--gris)', letterSpacing: '1px', marginTop: '4px' }}>
-                        {sys === 'arduino' ? (priceRow?.arduino === 550 ? 'Garantía 6 meses' : 'Sin garantía') : 'Con garantía'}
+                        {sys === 'arduino' ? (priceRow?.arduino === 550 ? 'Garantía 6 meses' : 'Sin garantía') : sys === 'plc' ? 'Con garantía' : sys === 'estandar' ? 'Garantía 6 meses' : 'Garantía 9 meses'}
                       </div>
                     </div>
                   )

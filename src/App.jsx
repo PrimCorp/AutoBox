@@ -41,7 +41,6 @@ function Navbar() {
       <div className="nav-links">
         <NavLink to="/" style={linkStyle}>Inicio</NavLink>
         <NavLink to="/modelos" style={linkStyle}>Modelos</NavLink>
-        <NavLink to="/cotizar" style={linkStyle}>Cotizar</NavLink>
         <NavLink to="/galeria" style={linkStyle}>Galería</NavLink>
       </div>
     </nav>

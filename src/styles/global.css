@@ -158,9 +158,8 @@ body {
 
   .sec-title { font-size: clamp(1.8rem, 7vw, 2.5rem); }
 
-  .quote-panel-sticky {
-    position: static;
-    top: auto;
+  .mision-grid {
+    grid-template-columns: 1fr;
   }
 }
 

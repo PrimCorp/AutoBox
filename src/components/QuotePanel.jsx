@@ -8,8 +8,7 @@ function QuotePanel({ state, onNameChange, onPhoneChange, onMsgChange, clientNam
     if (!state.model || !state.outlets || !state.sys) return null
     const p = MODELS[state.model].prices[state.outlets]
     if (!p) return null
-    if (state.sys === 'arduino') return p.arduino
-    if (state.sys === 'plc') return p.plc
+    return p[state.sys]
     return null
   }
 
@@ -62,7 +61,7 @@ function QuotePanel({ state, onNameChange, onPhoneChange, onMsgChange, clientNam
           { label: 'Modelo', value: model ? model.name : '—' },
           { label: 'Medidas', value: model ? model.medidas : '—' },
           { label: 'Salidas', value: state.outlets ? state.outlets : '—' },
-          { label: 'Sistema', value: state.sys ? (state.sys === 'arduino' ? 'Microcontrolador' : 'PLC') : '—' }
+          { label: 'Sistema', value: state.sys ? (state.sys === 'arduino' ? 'Microcontrolador' : state.sys === 'plc' ? 'PLC' : state.sys === 'estandar' ? 'Controlador Estándar' : 'Controlador Pro') : '—' }
         ].map(row => (
           <div key={row.label} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem' }}>
             <span style={{ color: 'var(--gris)' }}>{row.label}</span>

@@ -1,7 +1,7 @@
 export const MODELS = {
   mini: {
     name: 'MINI',
-    medidas: '50 frontal × 60 prof × 80 alto cm',
+    medidas: '45 frontal × 50 prof × 70 alto cm',
     description: 'Compacto, ideal para un solo producto con hasta 2 salidas. Perfecto para espacios reducidos.',
     icon: '📦',
     outlets: [1, 2],
@@ -25,6 +25,21 @@ export const MODELS = {
       6: { arduino: null, plc: 1000 }
     }
   },
+  
+  tabaco: {
+    name: 'DISPENSADOR DE TABACOS',
+    medidas: '40 frontal × 35 prof × 50 alto cm',
+    description: 'Dispensador automático de cigarrillos. Hasta 3 salidas. Medidas varían según salidas.',
+    icon: '🚬',
+    outlets: [1, 2, 3],
+    systems: ['estandar', 'pro'],
+    prices: {
+      1: { estandar: 450, pro: 500 },
+      2: { estandar: 525, pro: 575 },
+      3: { estandar: 600, pro: 650 }
+    }
+  },
+  
   premium: {
     name: 'PERSONALIZADA',
     medidas: 'Diseño a medida del cliente',

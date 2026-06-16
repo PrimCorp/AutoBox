@@ -69,7 +69,7 @@ function Inicio() {
 
       {/* MISIÓN Y VISIÓN */}
       <section className="section">
-        <div style={{
+        <div className="mision-grid" style={{
           display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '30px'
         }}>
           <div style={{

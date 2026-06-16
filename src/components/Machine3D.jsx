@@ -246,12 +246,6 @@ group.add(logoMesh)
     }
   }, [outlets, modelType, showLCD])
 
-  useEffect(() => {
-    if (sceneRef.current) {
-      sceneRef.current.buildMachine(outlets, modelType)
-    }
-  }, [outlets, modelType])
-
   return (
     <div>
       <canvas ref={canvasRef} style={{
