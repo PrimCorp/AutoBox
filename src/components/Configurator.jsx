@@ -134,7 +134,7 @@ function Configurator({ modeloInicial = null }) {
           </StepBox>
 
           {/* PASO 3 */}
-          <StepBox number={3} title="Sistema de control" sub="Microcontrolador más económico · PLC más robusto y con garantía">
+          <StepBox number={3} title="Sistema de control" sub={state.model === 'tabaco' ? 'Controlador Estándar · Controlador Pro' : 'Microcontrolador más económico · Controlador Pro más robusto y con garantía'}>
             {state.outlets ? (
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                 {model.systems.map(sys => {
