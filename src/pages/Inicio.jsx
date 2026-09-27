@@ -1,4 +1,5 @@
 import Machine3D from '../components/Machine3D'
+import { MODELS } from '../data/prices'
 
 function Inicio() {
   return (
@@ -6,7 +7,7 @@ function Inicio() {
       {/* STATS */}
       <div className="stats-grid" style={{ position: 'relative', zIndex: 1, marginTop: '0px' }}>
         {[
-          { n: '2', l: 'Modelos' },
+          { n: String(Object.keys(MODELS).length), l: 'Modelos' },
           { n: '2', l: 'Sistemas' },
           { n: '$350', l: 'Desde' },
           { n: '24H', l: 'Atención' },
@@ -44,7 +45,7 @@ function Inicio() {
 
             <h1 style={{
               fontFamily: "'Black Ops One', cursive",
-              fontSize: 'clamp(1rem, 4vw, 2rem)',
+              fontSize: 'clamp(2.6rem, 6vw, 4.4rem)',
               lineHeight: 0.95, letterSpacing: '1px', marginBottom: '16px'
             }}>
               DISPENSADORES<br />

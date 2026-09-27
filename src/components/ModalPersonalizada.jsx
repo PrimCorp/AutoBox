@@ -81,7 +81,7 @@ function ModalPersonalizada({ onClose }) {
       if (config.nota) txt += `\nNotas: ${config.nota}`
     }
 
-    const num = '+593963924706'
+    const num = '+593998130106'
     window.open(`https://wa.me/${num}?text=${encodeURIComponent(txt)}`, '_blank')
   }
 
@@ -149,12 +149,7 @@ function ModalPersonalizada({ onClose }) {
       padding: '20px', overflowY: 'auto'
     }} onClick={e => e.target === e.currentTarget && onClose()}>
 
-      <div style={{
-        background: 'var(--card)', border: '1px solid var(--borde)',
-        borderRadius: '20px', padding: '36px', width: '100%', maxWidth: '900px',
-        maxHeight: '90vh', overflowY: 'auto',
-        display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px'
-      }}>
+      <div className="modal-personalizada">
 
         {/* COLUMNA IZQUIERDA */}
         <div>

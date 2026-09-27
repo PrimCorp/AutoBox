@@ -6,42 +6,17 @@ import Galeria from './pages/Galeria'
 import './styles/global.css'
 
 function Navbar() {
-  const linkStyle = ({ isActive }) => ({
-    color: isActive ? 'var(--azul)' : '#1a202c',
-    textDecoration: 'none',
-    fontSize: '0.78rem',
-    fontWeight: 700,
-    letterSpacing: '2px',
-    textTransform: 'uppercase',
-    borderBottom: isActive ? '2px solid var(--azul)' : '2px solid transparent',
-    paddingBottom: '2px',
-    transition: 'all 0.3s'
-  })
+  const linkClass = ({ isActive }) => `nav-link${isActive ? ' active' : ''}`
 
   return (
-    <nav style={{
-      position: 'fixed', top: 0, left: 0, right: 0, zIndex: 200,
-      display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-      padding: '16px 48px',
-      background: 'rgba(255,255,255,0.95)',
-      backdropFilter: 'blur(24px)',
-      borderBottom: '1px solid var(--borde)',
-      boxShadow: '0 2px 12px rgba(0,0,0,0.08)'
-    }}>
+    <nav className="navbar">
       <NavLink to="/" style={{ textDecoration: 'none' }}>
-        <div style={{
-          fontFamily: "'Black Ops One', cursive",
-          fontSize: '1.7rem', letterSpacing: '5px',
-          background: 'linear-gradient(120deg, var(--azul), var(--verde))',
-          WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent'
-        }}>
-          AUTOBOX
-        </div>
+        <div className="navbar-logo">AUTOBOX</div>
       </NavLink>
       <div className="nav-links">
-        <NavLink to="/" style={linkStyle}>Inicio</NavLink>
-        <NavLink to="/modelos" style={linkStyle}>Modelos</NavLink>
-        <NavLink to="/galeria" style={linkStyle}>Galería</NavLink>
+        <NavLink to="/" className={linkClass}>Inicio</NavLink>
+        <NavLink to="/modelos" className={linkClass}>Modelos</NavLink>
+        <NavLink to="/galeria" className={linkClass}>Galería</NavLink>
       </div>
     </nav>
   )

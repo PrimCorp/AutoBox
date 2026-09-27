@@ -9,10 +9,16 @@ function QuotePanel({ state, onNameChange, onPhoneChange, onMsgChange, clientNam
     const p = MODELS[state.model].prices[state.outlets]
     if (!p) return null
     return p[state.sys]
-    return null
   }
 
   const price = getPrice()
+
+  function sysLabel(sys) {
+    if (sys === 'arduino') return 'Microcontrolador'
+    if (sys === 'plc') return 'PLC'
+    if (sys === 'estandar') return 'Controlador Estándar'
+    return 'Controlador Pro'
+  }
 
   function sendWhatsApp() {
     if (!state.model || !state.outlets || !state.sys) {
@@ -27,10 +33,10 @@ function QuotePanel({ state, onNameChange, onPhoneChange, onMsgChange, clientNam
     txt += `- Modelo: ${model.name}\n`
     txt += `- Medidas: ${model.medidas}\n`
     txt += `- Salidas: ${state.outlets}\n`
-    txt += `- Sistema: ${state.sys === 'arduino' ? 'Microcontrolador' : 'PLC'}\n`
+    txt += `- Sistema: ${sysLabel(state.sys)}\n`
     txt += `- Precio: $${price}\n`
     if (clientMsg) txt += `\nNotas: ${clientMsg}`
-    const num = '+593963924706'
+    const num = '+593998130106'
     window.open(`https://wa.me/${num}?text=${encodeURIComponent(txt)}`, '_blank')
   }
 
@@ -61,7 +67,7 @@ function QuotePanel({ state, onNameChange, onPhoneChange, onMsgChange, clientNam
           { label: 'Modelo', value: model ? model.name : '—' },
           { label: 'Medidas', value: model ? model.medidas : '—' },
           { label: 'Salidas', value: state.outlets ? state.outlets : '—' },
-          { label: 'Sistema', value: state.sys ? (state.sys === 'arduino' ? 'Microcontrolador' : state.sys === 'plc' ? 'PLC' : state.sys === 'estandar' ? 'Controlador Estándar' : 'Controlador Pro') : '—' }
+          { label: 'Sistema', value: state.sys ? sysLabel(state.sys) : '—' }
         ].map(row => (
           <div key={row.label} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem' }}>
             <span style={{ color: 'var(--gris)' }}>{row.label}</span>

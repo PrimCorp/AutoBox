@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 
 const fotos = [
   'WhatsApp Image 2026-04-02 at 13.42.45.jpeg',
@@ -26,33 +26,56 @@ const fotos = [
   'WhatsApp Image 2026-06-15 at 19.42.17.jpeg',
   'WhatsApp Image 2026-06-15 at 19.42.17 (1).jpeg',
   'WhatsApp Image 2026-06-15 at 19.43.00.jpeg',
+  'WhatsApp Image 2026-07-26 at 15.47.53.jpeg',
+  'WhatsApp Image 2026-07-26 at 15.47.54.jpeg',
+  'WhatsApp Image 2026-07-26 at 15.47.54 (1).jpeg',
+  'WhatsApp Image 2026-07-26 at 15.47.54 (2).jpeg',
+  'WhatsApp Image 2026-09-27 at 16.54.36.jpeg',
 ]
 
+function imgUrl(foto) {
+  return `${import.meta.env.BASE_URL}fotos/${encodeURIComponent(foto)}`
+}
+
 function Galeria() {
-  const [current, setCurrent] = useState(0)
-  const [lightbox, setLightbox] = useState(null)
-  
+  // índice de la foto abierta en el visor, o null si está cerrado
+  const [abierta, setAbierta] = useState(null)
+  const touchX = useRef(null)
+
+  function anterior() {
+    setAbierta(i => (i - 1 + fotos.length) % fotos.length)
+  }
+
+  function siguiente() {
+    setAbierta(i => (i + 1) % fotos.length)
+  }
+
   useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrent(prev => (prev + 1) % fotos.length)
-    }, 7000)
-    return () => clearInterval(timer)
-  }, [current])
+    if (abierta === null) return
+    function onKey(e) {
+      if (e.key === 'Escape') setAbierta(null)
+      if (e.key === 'ArrowLeft') anterior()
+      if (e.key === 'ArrowRight') siguiente()
+    }
+    window.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [abierta])
 
-  function prev() {
-    setCurrent(prev => (prev - 1 + fotos.length) % fotos.length)
+  function onTouchStart(e) {
+    touchX.current = e.touches[0].clientX
   }
 
-  function next() {
-    setCurrent(prev => (prev + 1) % fotos.length)
-  }
-
-  function getIndex(offset) {
-    return (current + offset + fotos.length) % fotos.length
-  }
-
-  function imgUrl(foto) {
-    return `/AutoBox/fotos/${encodeURIComponent(foto)}`
+  function onTouchEnd(e) {
+    if (touchX.current === null) return
+    const dx = e.changedTouches[0].clientX - touchX.current
+    touchX.current = null
+    if (Math.abs(dx) < 50) return
+    if (dx > 0) anterior()
+    else siguiente()
   }
 
   return (
@@ -61,103 +84,30 @@ function Galeria() {
       <h2 className="sec-title">Nuestra Galería</h2>
       <p className="sec-sub">Mira algunas de las máquinas que hemos fabricado para nuestros clientes.</p>
 
-      {/* CARRUSEL */}
-      <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '20px', padding: '20px 0' }}>
-
-        {/* FLECHA IZQUIERDA */}
-        <button onClick={prev} style={{
-          position: 'absolute', left: 0, zIndex: 10,
-          width: 48, height: 48, borderRadius: '50%',
-          background: 'var(--azul)', color: 'white',
-          border: 'none', cursor: 'pointer', fontSize: '1.2rem',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          boxShadow: '0 4px 12px rgba(0,0,0,0.2)',
-          transition: 'all 0.3s'
-        }}>‹</button>
-
-        {/* FOTO IZQUIERDA */}
-        <div onClick={() => setLightbox(fotos[getIndex(-1)])} style={{
-          width: '22%', aspectRatio: '3/4',
-          borderRadius: '12px', overflow: 'hidden',
-          opacity: 0.4, filter: 'blur(2px)',
-          cursor: 'pointer', flexShrink: 0,
-          transition: 'all 0.5s',
-          transform: 'scale(0.85)'
-        }}>
-          <img src={imgUrl(fotos[getIndex(-1)])} alt="prev"
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-        </div>
-
-        {/* FOTO PRINCIPAL */}
-        <div onClick={() => setLightbox(fotos[current])} style={{
-          width: '40%', aspectRatio: '3/4',
-          borderRadius: '16px', overflow: 'hidden',
-          cursor: 'pointer', flexShrink: 0,
-          boxShadow: '0 20px 60px rgba(0,0,0,0.3)',
-          transition: 'all 0.5s',
-          transform: 'scale(1)',
-          border: '3px solid var(--azul)'
-        }}>
-          <img src={imgUrl(fotos[current])} alt="main"
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-        </div>
-
-        {/* FOTO DERECHA */}
-        <div onClick={() => setLightbox(fotos[getIndex(1)])} style={{
-          width: '22%', aspectRatio: '3/4',
-          borderRadius: '12px', overflow: 'hidden',
-          opacity: 0.4, filter: 'blur(2px)',
-          cursor: 'pointer', flexShrink: 0,
-          transition: 'all 0.5s',
-          transform: 'scale(0.85)'
-        }}>
-          <img src={imgUrl(fotos[getIndex(1)])} alt="next"
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-        </div>
-
-        {/* FLECHA DERECHA */}
-        <button onClick={next} style={{
-          position: 'absolute', right: 0, zIndex: 10,
-          width: 48, height: 48, borderRadius: '50%',
-          background: 'var(--azul)', color: 'white',
-          border: 'none', cursor: 'pointer', fontSize: '1.2rem',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          boxShadow: '0 4px 12px rgba(0,0,0,0.2)',
-          transition: 'all 0.3s'
-        }}>›</button>
-      </div>
-
-      {/* DOTS */}
-      <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', marginTop: '24px' }}>
-        {fotos.map((_, i) => (
-          <div key={i} onClick={() => setCurrent(i)} style={{
-            width: i === current ? 24 : 8,
-            height: 8, borderRadius: '4px',
-            background: i === current ? 'var(--azul)' : 'var(--borde)',
-            cursor: 'pointer', transition: 'all 0.3s'
-          }} />
+      <div className="galeria-grid">
+        {fotos.map((foto, i) => (
+          <button key={foto} className="galeria-item" onClick={() => setAbierta(i)}
+            aria-label={`Ver foto ${i + 1} en grande`}>
+            <img src={imgUrl(foto)} loading="lazy" decoding="async"
+              alt={`Máquina dispensadora AutoBox — foto ${i + 1}`} />
+          </button>
         ))}
       </div>
 
-      {/* LIGHTBOX */}
-      {lightbox && (
-        <div onClick={() => setLightbox(null)} style={{
-          position: 'fixed', inset: 0, zIndex: 1000,
-          background: 'rgba(0,0,0,0.9)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          padding: '20px', cursor: 'zoom-out'
-        }}>
-          <div style={{ position: 'relative' }}>
-            <img src={imgUrl(lightbox)} alt="ampliada"
-              style={{ maxWidth: '90vw', maxHeight: '90vh', borderRadius: '12px', objectFit: 'contain' }} />
-            <button onClick={() => setLightbox(null)} style={{
-              position: 'absolute', top: -16, right: -16,
-              width: 36, height: 36, borderRadius: '50%',
-              background: 'var(--azul)', color: 'white',
-              border: 'none', cursor: 'pointer', fontSize: '1rem', fontWeight: 900,
-              display: 'flex', alignItems: 'center', justifyContent: 'center'
-            }}>✕</button>
-          </div>
+      {abierta !== null && (
+        <div className="visor" onClick={() => setAbierta(null)}
+          onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+          <img src={imgUrl(fotos[abierta])} onClick={e => e.stopPropagation()}
+            alt={`Máquina dispensadora AutoBox — foto ${abierta + 1} ampliada`} />
+
+          <button className="visor-btn visor-cerrar" aria-label="Cerrar"
+            onClick={() => setAbierta(null)}>✕</button>
+          <button className="visor-btn visor-prev" aria-label="Foto anterior"
+            onClick={e => { e.stopPropagation(); anterior() }}>‹</button>
+          <button className="visor-btn visor-next" aria-label="Foto siguiente"
+            onClick={e => { e.stopPropagation(); siguiente() }}>›</button>
+
+          <div className="visor-contador">{abierta + 1} / {fotos.length}</div>
         </div>
       )}
     </section>

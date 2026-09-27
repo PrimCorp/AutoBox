@@ -39,7 +39,6 @@ function Machine3D({ outlets = 1, modelType = 'mini', height = 480, small = fals
     const slotMat   = new THREE.MeshPhongMaterial({ color: 0x050a10, emissive: 0xff6a00, emissiveIntensity: 0.2 })
     const coinMat   = new THREE.MeshPhongMaterial({ color: 0x1a2a3a, specular: 0x00c8ff, shininess: 40 })
     const edgeLine  = new THREE.LineBasicMaterial({ color: 0x00c8ff, transparent: true, opacity: 0.3 })
-    const whiteMat  = new THREE.MeshPhongMaterial({ color: 0xeef2ff, specular: 0x333333, shininess: 30 })
 
     const group = new THREE.Group()
     scene.add(group)
