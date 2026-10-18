@@ -32,6 +32,7 @@ const fotos = [
   'WhatsApp Image 2026-07-26 at 15.47.54 (2).jpeg',
   'WhatsApp Image 2026-09-27 at 16.54.36.jpeg',
   'WhatsApp Image 2026-09-27 at 19.00.50.jpeg',
+  'WhatsApp Image 2026-10-17 at 15.33.14.jpeg',
 ]
 
 function imgUrl(foto) {

@@ -1,6 +1,13 @@
 import Machine3D from '../components/Machine3D'
 import { MODELS } from '../data/prices'
 
+const lineas = [
+  { logo: 'autobox-drink.png', nombre: 'Drink' },
+  { logo: 'autobox-limpieza.png', nombre: 'Limpieza' },
+  { logo: 'autobox-cigarrillos.png', nombre: 'Cigarrillos' },
+  { logo: 'autobox-detailing.png', nombre: 'Detailing' },
+]
+
 function Inicio() {
   return (
     <>
@@ -20,11 +27,7 @@ function Inicio() {
       </div>
 
       {/* HERO + MISIÓN/VISIÓN */}
-      <section style={{
-        position: 'relative', zIndex: 1,
-        padding: '40px 48px 60px',
-        maxWidth: '1300px', margin: '0 auto'
-      }}>
+      <section className="inicio-hero">
         <div className="hero-grid" style={{ width: '100%', marginBottom: '50px' }}>
           {/* TEXTO */}
           <div>
@@ -45,7 +48,7 @@ function Inicio() {
 
             <h1 style={{
               fontFamily: "'Black Ops One', cursive",
-              fontSize: 'clamp(2.6rem, 6vw, 4.4rem)',
+              fontSize: 'clamp(1.9rem, 6vw, 4.4rem)',
               lineHeight: 0.95, letterSpacing: '1px', marginBottom: '16px'
             }}>
               DISPENSADORES<br />
@@ -63,9 +66,7 @@ function Inicio() {
             </p>
 
             {/* MISIÓN Y VISIÓN ABAJO DEL TEXTO */}
-            <div className="mision-grid" style={{
-              display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px'
-            }}>
+            <div className="mision-grid">
               <div style={{
                 background: 'var(--card)', border: '1px solid var(--borde)',
                 borderRadius: '16px', padding: '24px',
@@ -114,6 +115,19 @@ function Inicio() {
           <div className="hero-3d">
             <Machine3D outlets={1} modelType="mini" height={520} />
           </div>
+        </div>
+
+        {/* LÍNEAS AUTOBOX */}
+        <div style={{ textAlign: 'center' }}>
+          <div className="sec-label">Nuestras líneas</div>
+          <h2 className="sec-title">Una máquina para cada negocio</h2>
+        </div>
+        <div className="lineas-grid">
+          {lineas.map(l => (
+            <div key={l.nombre} className="linea-card">
+              <img src={`${import.meta.env.BASE_URL}logos/${l.logo}`} alt={`AutoBox ${l.nombre}`} loading="lazy" />
+            </div>
+          ))}
         </div>
       </section>
     </>
