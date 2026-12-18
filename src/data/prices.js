@@ -26,12 +26,13 @@ export const MODELS = {
   tabaco: {
     name: 'DISPENSADOR DE TABACOS',
     medidas: '40 frontal × 35 prof × 50 alto cm',
-    description: 'Dispensador automático de cigarrillos de 3 salidas.',
+    description: 'Dispensador automático de cigarrillos de 3 y 4 salidas.',
     icon: '🚬',
-    outlets: [3],
+    outlets: [3, 4],
     systems: ['estandar', 'pro'],
     prices: {
-      3: { estandar: 600, pro: 670 }
+      3: { estandar: 600, pro: 670 },
+      4: { estandar: 675, pro: 745 }
     }
   },
 
