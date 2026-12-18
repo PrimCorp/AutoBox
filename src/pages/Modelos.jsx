@@ -60,7 +60,7 @@ function Modelos() {
               color: 'var(--naranja)', padding: '4px 10px', borderRadius: '50px',
               fontSize: '0.68rem', fontWeight: 700, letterSpacing: '1px', marginBottom: '18px'
             }}>
-              {model.outlets[0]}–{model.outlets[model.outlets.length - 1]} salidas
+              {model.outlets.length > 1 ? `${model.outlets[0]}–${model.outlets[model.outlets.length - 1]}` : model.outlets[0]} {model.outlets.length === 1 && model.outlets[0] === 1 ? 'salida' : 'salidas'}
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
               {key !== 'premium' ? (

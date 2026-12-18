@@ -60,7 +60,7 @@ function Configurator({ modeloInicial = null }) {
                     <div style={{ fontSize: '1.6rem', marginBottom: '6px' }}>{m.icon}</div>
                     <div style={{ fontWeight: 700, fontSize: '0.85rem' }}>{m.name}</div>
                     <div style={{ color: 'var(--gris)', fontSize: '0.7rem', marginTop: '3px' }}>
-                      {m.outlets[0]}-{m.outlets[m.outlets.length - 1]} salidas · {m.medidas}
+                      {m.outlets.length > 1 ? `${m.outlets[0]}-${m.outlets[m.outlets.length - 1]}` : m.outlets[0]} {m.outlets.length === 1 && m.outlets[0] === 1 ? 'salida' : 'salidas'} · {m.medidas}
                     </div>
                   </div>
                 ))}
@@ -134,7 +134,7 @@ function Configurator({ modeloInicial = null }) {
           </StepBox>
 
           {/* PASO 3 */}
-          <StepBox number={3} title="Sistema de control" sub={state.model === 'tabaco' ? 'Controlador Estándar · Controlador Pro' : 'Microcontrolador más económico · Controlador Pro más robusto y con garantía'}>
+          <StepBox number={3} title="Sistema de control" sub={state.model === 'tabaco' ? 'Controlador Estándar · Controlador Pro' : (state.model === 'automotriz' || state.model === 'automotrizSinCompresor') ? 'Moneda única · Acumulador de monedas' : 'Microcontrolador más económico · Controlador Pro más robusto y con garantía'}>
             {state.outlets ? (
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                 {model.systems.map(sys => {
@@ -149,13 +149,13 @@ function Configurator({ modeloInicial = null }) {
                       ...(state.sys === sys && { boxShadow: '0 0 20px rgba(0,255,170,0.08)' })
                     }}>
                       <div style={{ fontWeight: 700, fontSize: '0.95rem', marginBottom: '6px' }}>
-                        {sys === 'arduino' ? '⚡ Microcontrolador' : sys === 'plc' ? '🔧 PLC' : sys === 'estandar' ? '⚡ Controlador Estándar' : '🔧 Controlador Pro'}
+                        {sys === 'arduino' ? '⚡ Microcontrolador' : sys === 'plc' ? '🔧 PLC' : sys === 'estandar' ? '⚡ Controlador Estándar' : sys === 'moneda' ? '🪙 Moneda única' : sys === 'acumulador' ? '💰 Acumulador de monedas' : '🔧 Controlador Pro'}
                       </div>
                       <div style={{ fontFamily: "'Black Ops One', cursive", fontSize: '1.4rem', color: 'var(--verde)', lineHeight: 1 }}>
                         {disabled ? 'N/D' : `$${price}`}
                       </div>
                       <div style={{ fontSize: '0.68rem', color: 'var(--gris)', letterSpacing: '1px', marginTop: '4px' }}>
-                        {sys === 'arduino' ? (priceRow?.arduino === 550 ? 'Garantía 6 meses' : 'Sin garantía') : sys === 'plc' ? 'Con garantía' : sys === 'estandar' ? 'Garantía 6 meses' : 'Garantía 9 meses'}
+                        {sys === 'arduino' ? 'Garantía 6 meses' : sys === 'plc' ? 'Garantía 1 año' : sys === 'estandar' ? 'Garantía 6 meses' : sys === 'pro' ? 'Garantía 9 meses' : sys === 'acumulador' ? 'Acepta varias monedas' : 'Una moneda del valor exacto'}
                       </div>
                     </div>
                   )

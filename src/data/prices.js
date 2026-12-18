@@ -14,29 +14,72 @@ export const MODELS = {
   estandar: {
     name: 'ESTÁNDAR',
     medidas: '60 frontal × 50 prof × 140 alto cm',
-    description: '3 a 6 salidas, almacena hasta 6 recipientes.',
+    description: '3 salidas para líquidos y bebidas.',
     icon: '🗄️',
-    outlets: [3, 4, 5, 6],
+    outlets: [3],
     systems: ['arduino', 'plc'],
     prices: {
-      3: { arduino: 550, plc: 700 },
-      4: { arduino: null, plc: 800 },
-      5: { arduino: null, plc: 900 },
-      6: { arduino: null, plc: 1000 }
+      3: { arduino: 600, plc: 670 }
     }
   },
   
   tabaco: {
     name: 'DISPENSADOR DE TABACOS',
     medidas: '40 frontal × 35 prof × 50 alto cm',
-    description: 'Dispensador automático de cigarrillos. Hasta 3 salidas. Medidas varían según salidas.',
+    description: 'Dispensador automático de cigarrillos de 3 salidas.',
     icon: '🚬',
-    outlets: [1, 2, 3],
+    outlets: [3],
     systems: ['estandar', 'pro'],
     prices: {
-      1: { estandar: 450, pro: 500 },
-      2: { estandar: 525, pro: 575 },
-      3: { estandar: 600, pro: 650 }
+      3: { estandar: 600, pro: 670 }
+    }
+  },
+
+  limpieza: {
+    name: 'PRODUCTOS DE LIMPIEZA',
+    medidas: '100 frontal × 50 prof × 160 alto cm',
+    description: '6 productos de limpieza al granel en una sola máquina, con pantalla informativa.',
+    icon: '🧴',
+    outlets: [6],
+    systems: ['plc'],
+    prices: {
+      6: { plc: 1100 }
+    }
+  },
+
+  agua: {
+    name: 'AGUA EN BOTELLONES',
+    medidas: '60 frontal × 50 prof × 80 alto cm',
+    description: 'Acero inoxidable, para botellón de 20 L: lavado, llenado y stop. No incluye sistema de purificación.',
+    icon: '💧',
+    outlets: [1],
+    systems: ['plc'],
+    prices: {
+      1: { plc: 1300 }
+    }
+  },
+
+  automotriz: {
+    name: 'AUTOMOTRIZ COMPLETA',
+    medidas: 'Incluye compresor de 2 HP, mangueras y pistolas',
+    description: '3 productos para autolavados: abrillantador de tablero, grafito y brillo de llantas. Lista para trabajar.',
+    icon: '🚗',
+    outlets: [3],
+    systems: ['moneda', 'acumulador'],
+    prices: {
+      3: { moneda: 950, acumulador: 1100 }
+    }
+  },
+
+  automotrizSinCompresor: {
+    name: 'AUTOMOTRIZ SIN COMPRESOR',
+    medidas: 'Para autolavados que ya tienen su propio compresor',
+    description: '3 productos para autolavados: abrillantador de tablero, grafito y brillo de llantas.',
+    icon: '🚙',
+    outlets: [3],
+    systems: ['moneda', 'acumulador'],
+    prices: {
+      3: { moneda: 700, acumulador: 850 }
     }
   },
   

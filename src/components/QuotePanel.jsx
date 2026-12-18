@@ -17,6 +17,8 @@ function QuotePanel({ state, onNameChange, onPhoneChange, onMsgChange, clientNam
     if (sys === 'arduino') return 'Microcontrolador'
     if (sys === 'plc') return 'PLC'
     if (sys === 'estandar') return 'Controlador Estándar'
+    if (sys === 'moneda') return 'Moneda única'
+    if (sys === 'acumulador') return 'Acumulador de monedas'
     return 'Controlador Pro'
   }
 
