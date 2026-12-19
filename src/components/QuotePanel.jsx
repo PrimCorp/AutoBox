@@ -1,14 +1,17 @@
 import Machine3D from './Machine3D'
-import { MODELS } from '../data/prices'
+import { MODELS, wifiOptionFor } from '../data/prices'
 
 function QuotePanel({ state, onNameChange, onPhoneChange, onMsgChange, clientName, clientPhone, clientMsg }) {
   const model = state.model ? MODELS[state.model] : null
+  const wifiOpt = state.model ? wifiOptionFor(state.model) : null
 
   function getPrice() {
     if (!state.model || !state.outlets || !state.sys) return null
     const p = MODELS[state.model].prices[state.outlets]
     if (!p) return null
-    return p[state.sys]
+    const base = p[state.sys]
+    if (base === null || base === undefined) return null
+    return base + (state.wifi ? wifiOpt.price : 0)
   }
 
   const price = getPrice()
@@ -36,6 +39,7 @@ function QuotePanel({ state, onNameChange, onPhoneChange, onMsgChange, clientNam
     txt += `- Medidas: ${model.medidas}\n`
     txt += `- Salidas: ${state.outlets}\n`
     txt += `- Sistema: ${sysLabel(state.sys)}\n`
+    if (state.wifi) txt += `- Extra: ${wifiOpt.label} (+$${wifiOpt.price})\n`
     txt += `- Precio: $${price}\n`
     if (clientMsg) txt += `\nNotas: ${clientMsg}`
     const num = '+593998130106'
@@ -69,7 +73,8 @@ function QuotePanel({ state, onNameChange, onPhoneChange, onMsgChange, clientNam
           { label: 'Modelo', value: model ? model.name : '—' },
           { label: 'Medidas', value: model ? model.medidas : '—' },
           { label: 'Salidas', value: state.outlets ? state.outlets : '—' },
-          { label: 'Sistema', value: state.sys ? sysLabel(state.sys) : '—' }
+          { label: 'Sistema', value: state.sys ? sysLabel(state.sys) : '—' },
+          ...(state.wifi ? [{ label: 'Control Wi-Fi', value: `+$${wifiOpt.price}` }] : [])
         ].map(row => (
           <div key={row.label} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem' }}>
             <span style={{ color: 'var(--gris)' }}>{row.label}</span>

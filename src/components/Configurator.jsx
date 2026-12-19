@@ -1,17 +1,17 @@
 import { useState } from 'react'
-import { MODELS } from '../data/prices'
+import { MODELS, wifiOptionFor } from '../data/prices'
 import QuotePanel from './QuotePanel'
 import ModalPersonalizada from './ModalPersonalizada'
 
 function Configurator({ modeloInicial = null }) {
-  const [state, setState] = useState({ model: modeloInicial, outlets: null, sys: null })
+  const [state, setState] = useState({ model: modeloInicial, outlets: null, sys: null, wifi: false })
   const [clientName, setClientName] = useState('')
   const [clientPhone, setClientPhone] = useState('')
   const [clientMsg, setClientMsg] = useState('')
   const [showModal, setShowModal] = useState(false)
 
   function pickModel(key) {
-    setState({ model: key, outlets: null, sys: null })
+    setState({ model: key, outlets: null, sys: null, wifi: false })
   }
 
   function pickOutlets(n) {
@@ -21,6 +21,12 @@ function Configurator({ modeloInicial = null }) {
   function pickSys(s) {
     setState(prev => ({ ...prev, sys: s }))
   }
+
+  function toggleWifi() {
+    setState(prev => ({ ...prev, wifi: !prev.wifi }))
+  }
+
+  const wifiOpt = state.model ? wifiOptionFor(state.model) : null
 
   const model = state.model ? MODELS[state.model] : null
   const priceRow = state.model && state.outlets ? MODELS[state.model].prices[state.outlets] : null
@@ -163,6 +169,37 @@ function Configurator({ modeloInicial = null }) {
               </div>
             ) : (
               <div style={{ fontSize: '0.85rem', color: 'var(--gris)', fontStyle: 'italic' }}>Primero selecciona las salidas</div>
+            )}
+          </StepBox>
+
+          {/* PASO 4 */}
+          <StepBox number={4} title="Extras (opcional)" sub="Agrega funciones a tu máquina">
+            {state.sys ? (
+              <div onClick={toggleWifi} style={{
+                border: `2px solid ${state.wifi ? 'var(--verde)' : 'var(--borde)'}`,
+                borderRadius: '10px', padding: '18px', cursor: 'pointer',
+                background: state.wifi ? 'rgba(0,255,170,0.05)' : 'rgba(255,255,255,0.02)',
+                display: 'flex', alignItems: 'center', gap: '14px', transition: 'all 0.3s'
+              }}>
+                <div style={{
+                  width: 22, height: 22, borderRadius: '6px', flexShrink: 0,
+                  border: `2px solid ${state.wifi ? 'var(--verde)' : 'var(--borde)'}`,
+                  background: state.wifi ? 'var(--verde)' : 'transparent',
+                  color: 'var(--negro)', fontSize: '0.75rem', fontWeight: 900,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center'
+                }}>{state.wifi ? '✓' : ''}</div>
+                <div style={{ flex: 1 }}>
+                  <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>📶 {wifiOpt.label}</div>
+                  <div style={{ fontSize: '0.72rem', color: 'var(--gris)', marginTop: '4px' }}>
+                    Enciende y apaga la máquina desde tu celular. {wifiOpt.detalle}
+                  </div>
+                </div>
+                <div style={{ fontFamily: "'Black Ops One', cursive", fontSize: '1.2rem', color: 'var(--verde)' }}>
+                  +${wifiOpt.price}
+                </div>
+              </div>
+            ) : (
+              <div style={{ fontSize: '0.85rem', color: 'var(--gris)', fontStyle: 'italic' }}>Primero selecciona el sistema de control</div>
             )}
           </StepBox>
 

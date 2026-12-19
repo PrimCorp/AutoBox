@@ -103,3 +103,26 @@ export const PANTALLA = {
   arduino: 50,
   plc: 80
 }
+
+// Opción de control remoto por Wi-Fi (interruptor inteligente tipo Sonoff).
+// El cliente enciende/apaga la máquina y programa horarios desde el celular.
+// PRECIOS PROVISIONALES: confirmar antes de publicar.
+export const WIFI_CONTROL = {
+  // Máquinas de bajo consumo (controlador, bombas, motores pequeños)
+  basico: {
+    label: 'Control Wi-Fi',
+    detalle: 'Interruptor inteligente 10 A con app y horarios.',
+    price: 25
+  },
+  // Máquinas con compresor: el interruptor Wi-Fi activa un contactor que maneja el motor
+  potencia: {
+    label: 'Control Wi-Fi (potencia)',
+    detalle: 'Interruptor inteligente + contactor para el compresor, con app y horarios.',
+    price: 45
+  }
+}
+
+// Variante de control Wi-Fi que corresponde a cada modelo
+export function wifiOptionFor(modelKey) {
+  return modelKey === 'automotriz' ? WIFI_CONTROL.potencia : WIFI_CONTROL.basico
+}
