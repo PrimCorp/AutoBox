@@ -1,7 +1,12 @@
 export const MODELS = {
   mini: {
     name: 'MINI',
-    medidas: '40 a 60 frontal × 35 a 60 prof × 70 alto cm',
+    medidas: '1 salida: 40×35×70 · 2 salidas: 50×60×70 · 3 salidas: 60×50×70 cm',
+    medidasPorSalida: {
+      1: '40 frontal × 35 prof × 70 alto cm',
+      2: '50 frontal × 60 prof × 70 alto cm',
+      3: '60 frontal × 50 prof × 70 alto cm'
+    },
     description: 'Compacta, para líquidos y bebidas, de 1 a 3 salidas. La de 3 salidas es solo con sistema industrial.',
     icon: '📦',
     outlets: [1, 2, 3],
@@ -66,8 +71,8 @@ export const MODELS = {
 
   automotriz: {
     name: 'DETALLADO COMPLETO',
-    medidas: 'Incluye compresor de 2 HP, mangueras y pistolas',
-    description: '3 productos para autolavados: abrillantador de tablero, grafito y brillo de llantas. Lista para trabajar.',
+    medidas: '60 frontal × 50 prof × 140 alto cm',
+    description: 'Incluye compresor de 2 HP, mangueras y pistolas. 3 productos para autolavados: abrillantador de tablero, grafito y brillo de llantas. Lista para trabajar.',
     icon: '🚗',
     outlets: [3],
     systems: ['moneda', 'acumulador'],
@@ -106,4 +111,9 @@ export const MODELS = {
 export const PANTALLA = {
   arduino: 20,
   plc: 25
+}
+
+export function medidasDe(model, outlets) {
+  if (!model) return '—'
+  return (outlets && model.medidasPorSalida?.[outlets]) || model.medidas
 }

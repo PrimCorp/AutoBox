@@ -1,5 +1,5 @@
 import Machine3D from './Machine3D'
-import { MODELS } from '../data/prices'
+import { MODELS, medidasDe } from '../data/prices'
 
 function QuotePanel({ state, onNameChange, onPhoneChange, onMsgChange, clientName, clientPhone, clientMsg }) {
   const model = state.model ? MODELS[state.model] : null
@@ -35,7 +35,7 @@ function QuotePanel({ state, onNameChange, onPhoneChange, onMsgChange, clientNam
     if (clientPhone) txt += `Telefono: ${clientPhone}\n`
     txt += `\n*Configuracion:*\n`
     txt += `- Modelo: ${model.name}\n`
-    txt += `- Medidas: ${model.medidas}\n`
+    txt += `- Medidas: ${medidasDe(model, state.outlets)}\n`
     txt += `- Salidas: ${state.outlets}\n`
     txt += `- Sistema: ${sysLabel(state.sys)}\n`
     txt += `- Precio: $${price}\n`
@@ -69,7 +69,7 @@ function QuotePanel({ state, onNameChange, onPhoneChange, onMsgChange, clientNam
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '18px' }}>
         {[
           { label: 'Modelo', value: model ? model.name : '—' },
-          { label: 'Medidas', value: model ? model.medidas : '—' },
+          { label: 'Medidas', value: model ? medidasDe(model, state.outlets) : '—' },
           { label: 'Salidas', value: state.outlets ? state.outlets : '—' },
           { label: 'Sistema', value: state.sys ? sysLabel(state.sys) : '—' }
         ].map(row => (

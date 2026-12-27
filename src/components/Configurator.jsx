@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { MODELS } from '../data/prices'
+import { MODELS, medidasDe } from '../data/prices'
 import QuotePanel from './QuotePanel'
 import ModalPersonalizada from './ModalPersonalizada'
 
@@ -92,7 +92,7 @@ function Configurator({ modeloInicial = null }) {
               <div style={{ fontSize: '2rem' }}>{MODELS[modeloInicial].icon}</div>
               <div>
                 <div style={{ fontWeight: 900, fontSize: '1.1rem' }}>{MODELS[modeloInicial].name}</div>
-                <div style={{ color: 'var(--gris)', fontSize: '0.8rem' }}>{MODELS[modeloInicial].medidas}</div>
+                <div style={{ color: 'var(--gris)', fontSize: '0.8rem' }}>{medidasDe(MODELS[modeloInicial], state.outlets)}</div>
               </div>
               <div style={{
                 marginLeft: 'auto', background: 'var(--azul)', color: 'white',

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import Machine3D from './Machine3D'
-import { MODELS, PANTALLA } from '../data/prices'
+import { MODELS, PANTALLA, medidasDe } from '../data/prices'
 
 function ModalPersonalizada({ onClose }) {
   const [otrasMedias, setOtrasMedias] = useState(false)
@@ -73,7 +73,7 @@ function ModalPersonalizada({ onClose }) {
       if (custom.nota) txt += `\nNotas: ${custom.nota}`
     } else {
       txt += `- Base: ${baseModel.name}\n`
-      txt += `- Medidas: ${baseModel.medidas}\n`
+      txt += `- Medidas: ${medidasDe(baseModel, config.outlets)}\n`
       txt += `- Salidas: ${config.outlets}\n`
       txt += `- Sistema: ${config.sys === 'arduino' ? 'Estándar básico' : 'Industrial'}\n`
       txt += `- Pantalla LCD: ${config.pantalla ? 'Si' : 'No'}\n`
@@ -353,7 +353,7 @@ function ModalPersonalizada({ onClose }) {
                 <>
                   {[
                     { label: 'Base', value: baseModel.name },
-                    { label: 'Medidas', value: baseModel.medidas },
+                    { label: 'Medidas', value: medidasDe(baseModel, config.outlets) },
                     { label: 'Salidas', value: config.outlets },
                     { label: 'Sistema', value: config.sys === 'arduino' ? 'Estándar básico' : 'Industrial' },
                     { label: 'Pantalla', value: config.pantalla ? `Sí (+$${config.sys === 'arduino' ? PANTALLA.arduino : PANTALLA.plc})` : 'No' }
