@@ -31,7 +31,9 @@ Un bot que corra las 24 horas en una PC con **Linux** (8 GB de RAM, disco de 250
 - Flujo: llega el mensaje → se guarda en la base → se llama a Claude con las instrucciones y el historial del cliente → se responde por la Cloud API → si detecta intención de compra o una duda fuera de lo conocido, se avisa a Danny.
 - Opción "pausa": si Danny responde a mano en un chat, el bot deja de contestar en ese chat por unas horas.
 
-## 5. Información del negocio (fuente de verdad)
+## 5. Información del negocio
+
+**La fuente de verdad de precios y modelos es `AUTOBOX-CATALOGO-OFICIAL.md`. Si algo de aquí no coincide, manda ese archivo.**
 
 **AutoBox** fabrica máquinas dispensadoras automáticas a medida en **Quito, Ecuador**. Web: https://primcorp.github.io/AutoBox/
 
@@ -44,13 +46,13 @@ Un bot que corra las 24 horas en una PC con **Linux** (8 GB de RAM, disco de 250
 |---|---|---|
 | Líquidos 1 salida | $350 | $500 |
 | Líquidos 2 salidas | $450 | $600 |
-| Líquidos 3 salidas | $600 | $670 |
+| Líquidos 3 salidas | No existe | $670 (solo PLC) |
 | Cigarrillos 3 salidas (40 × 35 × 50 cm) | $600 | $670 |
 | Cigarrillos 4 salidas | $675 | $745 |
 | Productos de limpieza 6 salidas (100 × 50 × 160 cm) | — | $1.100 (PLC, 1 año) |
 | Agua en botellones 20 L (60 × 50 × 80 cm, acero inoxidable) | — | $1.300 (PLC, 1 año) |
 
-Automotriz (autolavado), 3 salidas:
+Automotriz (autolavado), 3 salidas, solo PLC:
 | Máquina | Moneda única | Acumulador de monedas |
 |---|---|---|
 | Automotriz completa (incluye compresor de 2 HP, mangueras y pistolas) | $950 | $1.100 |
