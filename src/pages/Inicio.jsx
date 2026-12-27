@@ -16,7 +16,7 @@ function Inicio() {
         {[
           { n: String(Object.keys(MODELS).length), l: 'Modelos' },
           { n: '2', l: 'Sistemas' },
-          { n: '$350', l: 'Desde' },
+          { n: '$450', l: 'Desde' },
           { n: '24H', l: 'Atención' },
         ].map(s => (
           <div key={s.l} className="stat-item">

@@ -33,7 +33,7 @@ function ModalPersonalizada({ onClose }) {
       const next = { ...prev, [key]: val }
       if (key === 'base') {
         next.outlets = val === 'mini' ? 1 : 3
-        next.sys = 'arduino'
+        next.sys = val === 'mini' ? 'arduino' : 'plc'
         next.pantalla = false
       }
       return next
@@ -49,8 +49,8 @@ function ModalPersonalizada({ onClose }) {
 
   function getPrice() {
     if (!priceRow) return null
-    const base = config.sys === 'arduino' ? priceRow.arduino : priceRow.plc
-    if (base === null) return null
+    const base = priceRow[config.sys]
+    if (base === null || base === undefined) return null
     const extra = config.pantalla ? (config.sys === 'arduino' ? PANTALLA.arduino : PANTALLA.plc) : 0
     return base + extra
   }
@@ -67,7 +67,7 @@ function ModalPersonalizada({ onClose }) {
     if (otrasMedias) {
       txt += `- Medidas: ${custom.ancho || '?'}cm ancho x ${custom.profundidad || '?'}cm prof x ${custom.alto || '?'}cm alto\n`
       txt += `- Salidas: ${custom.salidas || '?'}\n`
-      txt += `- Sistema: ${custom.sys === 'arduino' ? 'Microcontrolador' : 'PLC'}\n`
+      txt += `- Sistema: ${custom.sys === 'arduino' ? 'Estándar básico' : 'Industrial'}\n`
       txt += `- Pantalla LCD: ${custom.pantalla ? 'Si' : 'No'}\n`
       txt += `- Precio: A consultar\n`
       if (custom.nota) txt += `\nNotas: ${custom.nota}`
@@ -75,7 +75,7 @@ function ModalPersonalizada({ onClose }) {
       txt += `- Base: ${baseModel.name}\n`
       txt += `- Medidas: ${baseModel.medidas}\n`
       txt += `- Salidas: ${config.outlets}\n`
-      txt += `- Sistema: ${config.sys === 'arduino' ? 'Microcontrolador' : 'PLC'}\n`
+      txt += `- Sistema: ${config.sys === 'arduino' ? 'Estándar básico' : 'Industrial'}\n`
       txt += `- Pantalla LCD: ${config.pantalla ? 'Si' : 'No'}\n`
       if (totalPrice) txt += `- Precio estimado: $${totalPrice}\n`
       if (config.nota) txt += `\nNotas: ${config.nota}`
@@ -107,10 +107,10 @@ function ModalPersonalizada({ onClose }) {
           transition: 'all 0.3s'
         }}>
           <div style={{ fontWeight: 700, fontSize: '0.9rem', marginBottom: '4px' }}>
-            {sys === 'arduino' ? '⚡ Microcontrolador' : '🔧 PLC'}
+            {sys === 'arduino' ? '⚡ Estándar básico' : '🔧 Industrial'}
           </div>
           <div style={{ fontSize: '0.68rem', color: 'var(--gris)' }}>
-            {sys === 'arduino' ? 'Sin garantía' : 'Con garantía'}
+            {sys === 'arduino' ? 'Garantía 6 meses' : 'Garantía 1 año'}
           </div>
         </div>
       ))}
@@ -227,7 +227,7 @@ function ModalPersonalizada({ onClose }) {
               {/* SISTEMA */}
               <div style={{ marginBottom: '20px' }}>
                 <label style={labelStyle}>Sistema de control</label>
-                {sysOptions(baseModel.systems, config.sys, val => updateConfig('sys', val))}
+                {sysOptions(baseModel.systems.filter(x => x === 'arduino' || x === 'plc'), config.sys, val => updateConfig('sys', val))}
               </div>
 
               {/* PANTALLA */}
@@ -340,7 +340,7 @@ function ModalPersonalizada({ onClose }) {
                     { label: 'Profundidad', value: custom.profundidad ? `${custom.profundidad} cm` : '—' },
                     { label: 'Alto', value: custom.alto ? `${custom.alto} cm` : '—' },
                     { label: 'Salidas', value: custom.salidas || '—' },
-                    { label: 'Sistema', value: custom.sys === 'arduino' ? 'Microcontrolador' : 'PLC' },
+                    { label: 'Sistema', value: custom.sys === 'arduino' ? 'Estándar básico' : 'Industrial' },
                     { label: 'Pantalla', value: custom.pantalla ? 'Sí' : 'No' }
                   ].map(row => (
                     <div key={row.label} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem' }}>
@@ -355,7 +355,7 @@ function ModalPersonalizada({ onClose }) {
                     { label: 'Base', value: baseModel.name },
                     { label: 'Medidas', value: baseModel.medidas },
                     { label: 'Salidas', value: config.outlets },
-                    { label: 'Sistema', value: config.sys === 'arduino' ? 'Microcontrolador' : 'PLC' },
+                    { label: 'Sistema', value: config.sys === 'arduino' ? 'Estándar básico' : 'Industrial' },
                     { label: 'Pantalla', value: config.pantalla ? `Sí (+$${config.sys === 'arduino' ? PANTALLA.arduino : PANTALLA.plc})` : 'No' }
                   ].map(row => (
                     <div key={row.label} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem' }}>

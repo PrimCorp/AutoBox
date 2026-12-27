@@ -14,12 +14,14 @@ function QuotePanel({ state, onNameChange, onPhoneChange, onMsgChange, clientNam
   const price = getPrice()
 
   function sysLabel(sys) {
-    if (sys === 'arduino') return 'Microcontrolador'
-    if (sys === 'plc') return 'PLC'
-    if (sys === 'estandar') return 'Controlador Estándar'
+    if (sys === 'arduino') return 'Estándar básico'
+    if (sys === 'plc') return 'Industrial'
+    if (sys === 'contador') return 'Industrial + contador de monedas'
     if (sys === 'moneda') return 'Moneda única'
     if (sys === 'acumulador') return 'Acumulador de monedas'
-    return 'Controlador Pro'
+    if (sys === 'basico') return 'Básico (sin mangueras ni pistolas)'
+    if (sys === 'medio') return 'Medio (con mangueras y pistolas)'
+    return sys
   }
 
   function sendWhatsApp() {

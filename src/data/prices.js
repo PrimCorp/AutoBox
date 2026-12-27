@@ -1,38 +1,42 @@
 export const MODELS = {
   mini: {
     name: 'MINI',
-    medidas: '45 frontal × 50 prof × 70 alto cm',
-    description: 'Compacto, ideal para un solo producto con hasta 2 salidas. Perfecto para espacios reducidos.',
+    medidas: '40 a 60 frontal × 35 a 60 prof × 70 alto cm',
+    description: 'Compacta, para líquidos y bebidas, de 1 a 3 salidas. La de 3 salidas es solo con sistema industrial.',
     icon: '📦',
-    outlets: [1, 2],
+    outlets: [1, 2, 3],
     systems: ['arduino', 'plc'],
     prices: {
-      1: { arduino: 350, plc: 500 },
-      2: { arduino: 450, plc: 600 }
+      1: { arduino: 450, plc: 525 },
+      2: { arduino: 500, plc: 575 },
+      3: { arduino: null, plc: 625 }
     }
   },
   estandar: {
     name: 'ESTÁNDAR',
     medidas: '60 frontal × 50 prof × 140 alto cm',
-    description: '3 salidas para líquidos y bebidas.',
+    description: '3 y 4 salidas para líquidos y bebidas, con sistema industrial.',
     icon: '🗄️',
-    outlets: [3],
-    systems: ['arduino', 'plc'],
+    outlets: [3, 4],
+    systems: ['plc', 'contador'],
     prices: {
-      3: { arduino: 600, plc: 670 }
+      3: { plc: 750, contador: 885 },
+      4: { plc: 800, contador: 935 }
     }
   },
-  
+
   tabaco: {
     name: 'DISPENSADOR DE TABACOS',
-    medidas: '40 frontal × 35 prof × 50 alto cm',
-    description: 'Dispensador automático de cigarrillos de 3 y 4 salidas.',
+    medidas: 'Medidas según el número de salidas',
+    description: 'Dispensador automático de cigarrillos de 1 a 4 salidas.',
     icon: '🚬',
-    outlets: [3, 4],
-    systems: ['estandar', 'pro'],
+    outlets: [1, 2, 3, 4],
+    systems: ['arduino'],
     prices: {
-      3: { estandar: 600, pro: 670 },
-      4: { estandar: 675, pro: 745 }
+      1: { arduino: 450 },
+      2: { arduino: 500 },
+      3: { arduino: 550 },
+      4: { arduino: 600 }
     }
   },
 
@@ -56,38 +60,38 @@ export const MODELS = {
     outlets: [1],
     systems: ['plc'],
     prices: {
-      1: { plc: 1300 }
+      1: { plc: 1150 }
     }
   },
 
   automotriz: {
-    name: 'AUTOMOTRIZ COMPLETA',
+    name: 'DETALLADO COMPLETO',
     medidas: 'Incluye compresor de 2 HP, mangueras y pistolas',
     description: '3 productos para autolavados: abrillantador de tablero, grafito y brillo de llantas. Lista para trabajar.',
     icon: '🚗',
     outlets: [3],
     systems: ['moneda', 'acumulador'],
     prices: {
-      3: { moneda: 950, acumulador: 1100 }
+      3: { moneda: 950, acumulador: 1135 }
     }
   },
 
   automotrizSinCompresor: {
-    name: 'AUTOMOTRIZ SIN COMPRESOR',
+    name: 'DETALLADO SIN COMPRESOR',
     medidas: 'Para autolavados que ya tienen su propio compresor',
     description: '3 productos para autolavados: abrillantador de tablero, grafito y brillo de llantas.',
     icon: '🚙',
     outlets: [3],
-    systems: ['moneda', 'acumulador'],
+    systems: ['basico', 'medio'],
     prices: {
-      3: { moneda: 700, acumulador: 850 }
+      3: { basico: 700, medio: 850 }
     }
   },
   
   premium: {
     name: 'PERSONALIZADA',
     medidas: 'Diseño a medida del cliente',
-    description: 'Alta capacidad con hasta 12 recipientes. Sistema PLC exclusivo.',
+    description: 'Alta capacidad con hasta 12 recipientes. Sistema industrial.',
     icon: '🏭',
     outlets: [6, 7, 8],
     systems: ['plc'],
@@ -100,6 +104,6 @@ export const MODELS = {
 }
 
 export const PANTALLA = {
-  arduino: 50,
-  plc: 80
+  arduino: 20,
+  plc: 25
 }

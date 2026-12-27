@@ -124,7 +124,7 @@ function Configurator({ modeloInicial = null }) {
                 </div>
                 {state.model === 'mini' && (
                   <div style={{ fontSize: '0.72rem', color: 'var(--naranja)', marginTop: '10px' }}>
-                    ⚠️ El modelo MINI soporta máximo 2 salidas.
+                    ⚠️ La MINI de 3 salidas es solo con sistema industrial.
                   </div>
                 )}
               </>
@@ -134,7 +134,7 @@ function Configurator({ modeloInicial = null }) {
           </StepBox>
 
           {/* PASO 3 */}
-          <StepBox number={3} title="Sistema de control" sub={state.model === 'tabaco' ? 'Controlador Estándar · Controlador Pro' : (state.model === 'automotriz' || state.model === 'automotrizSinCompresor') ? 'Moneda única · Acumulador de monedas' : 'Microcontrolador más económico · Controlador Pro más robusto y con garantía'}>
+          <StepBox number={3} title="Sistema de control" sub={state.model === 'tabaco' ? 'Sistema estándar básico' : state.model === 'automotriz' ? 'Moneda única · Acumulador de monedas' : state.model === 'automotrizSinCompresor' ? 'Básico · Medio' : state.model === 'estandar' ? 'Sistema industrial · Con contador de monedas' : 'Estándar básico más económico · Industrial más robusto y con más garantía'}>
             {state.outlets ? (
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                 {model.systems.map(sys => {
@@ -149,13 +149,13 @@ function Configurator({ modeloInicial = null }) {
                       ...(state.sys === sys && { boxShadow: '0 0 20px rgba(0,255,170,0.08)' })
                     }}>
                       <div style={{ fontWeight: 700, fontSize: '0.95rem', marginBottom: '6px' }}>
-                        {sys === 'arduino' ? '⚡ Microcontrolador' : sys === 'plc' ? '🔧 PLC' : sys === 'estandar' ? '⚡ Controlador Estándar' : sys === 'moneda' ? '🪙 Moneda única' : sys === 'acumulador' ? '💰 Acumulador de monedas' : '🔧 Controlador Pro'}
+                        {sysTitle(sys)}
                       </div>
                       <div style={{ fontFamily: "'Black Ops One', cursive", fontSize: '1.4rem', color: 'var(--verde)', lineHeight: 1 }}>
                         {disabled ? 'N/D' : `$${price}`}
                       </div>
                       <div style={{ fontSize: '0.68rem', color: 'var(--gris)', letterSpacing: '1px', marginTop: '4px' }}>
-                        {sys === 'arduino' ? 'Garantía 6 meses' : sys === 'plc' ? 'Garantía 1 año' : sys === 'estandar' ? 'Garantía 6 meses' : sys === 'pro' ? 'Garantía 9 meses' : sys === 'acumulador' ? 'Acepta varias monedas' : 'Una moneda del valor exacto'}
+                        {sysNote(sys)}
                       </div>
                     </div>
                   )
@@ -180,6 +180,28 @@ function Configurator({ modeloInicial = null }) {
       {showModal && <ModalPersonalizada onClose={() => setShowModal(false)} />}
     </section>
   )
+}
+
+function sysTitle(sys) {
+  if (sys === 'arduino') return '⚡ Estándar básico'
+  if (sys === 'plc') return '🔧 Industrial'
+  if (sys === 'contador') return '💰 Industrial + contador de monedas'
+  if (sys === 'moneda') return '🪙 Moneda única'
+  if (sys === 'acumulador') return '💰 Acumulador de monedas'
+  if (sys === 'basico') return '🔩 Básico'
+  if (sys === 'medio') return '🔧 Medio'
+  return sys
+}
+
+function sysNote(sys) {
+  if (sys === 'arduino') return 'Acepta varias monedas · Garantía 6 meses'
+  if (sys === 'plc') return 'Moneda única · Garantía 1 año'
+  if (sys === 'contador') return 'Acepta varias monedas · Garantía 1 año'
+  if (sys === 'moneda') return 'Una moneda del valor exacto'
+  if (sys === 'acumulador') return 'Acepta varias monedas'
+  if (sys === 'basico') return 'Sin mangueras ni pistolas'
+  if (sys === 'medio') return 'Con mangueras y pistolas'
+  return ''
 }
 
 function StepBox({ number, title, sub, children }) {
