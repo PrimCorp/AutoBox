@@ -134,7 +134,7 @@ function Configurator({ modeloInicial = null }) {
           </StepBox>
 
           {/* PASO 3 */}
-          <StepBox number={3} title="Sistema de control" sub={state.model === 'tabaco' ? 'Sistema estándar básico' : state.model === 'automotriz' ? 'Moneda única · Acumulador de monedas' : state.model === 'automotrizSinCompresor' ? 'Básico · Medio' : state.model === 'estandar' ? 'Sistema industrial · Con contador de monedas' : 'Estándar básico más económico · Industrial más robusto y con más garantía'}>
+          <StepBox number={3} title="Sistema de control" sub={state.model === 'tabaco' ? 'Sistema estándar básico' : state.model === 'automotriz' ? 'Moneda única · Acumulador de monedas' : state.model === 'estandar' ? 'Sistema industrial · Con contador de monedas' : 'Estándar básico más económico · Industrial más robusto y con más garantía'}>
             {state.outlets ? (
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                 {model.systems.map(sys => {
@@ -188,8 +188,6 @@ function sysTitle(sys) {
   if (sys === 'contador') return '💰 Industrial + contador de monedas'
   if (sys === 'moneda') return '🪙 Moneda única'
   if (sys === 'acumulador') return '💰 Acumulador de monedas'
-  if (sys === 'basico') return '🔩 Básico'
-  if (sys === 'medio') return '🔧 Medio'
   return sys
 }
 
@@ -199,8 +197,6 @@ function sysNote(sys) {
   if (sys === 'contador') return 'Acepta varias monedas · Garantía 1 año'
   if (sys === 'moneda') return 'Una moneda del valor exacto'
   if (sys === 'acumulador') return 'Acepta varias monedas'
-  if (sys === 'basico') return 'Sin mangueras ni pistolas'
-  if (sys === 'medio') return 'Con mangueras y pistolas'
   return ''
 }
 

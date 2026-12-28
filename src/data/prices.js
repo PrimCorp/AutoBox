@@ -81,18 +81,6 @@ export const MODELS = {
     }
   },
 
-  automotrizSinCompresor: {
-    name: 'DETALLADO SIN COMPRESOR',
-    medidas: 'Para autolavados que ya tienen su propio compresor',
-    description: '3 productos para autolavados: abrillantador de tablero, grafito y brillo de llantas.',
-    icon: '🚙',
-    outlets: [3],
-    systems: ['basico', 'medio'],
-    prices: {
-      3: { basico: 700, medio: 850 }
-    }
-  },
-  
   premium: {
     name: 'PERSONALIZADA',
     medidas: 'Diseño a medida del cliente',

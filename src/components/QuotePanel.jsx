@@ -19,8 +19,6 @@ function QuotePanel({ state, onNameChange, onPhoneChange, onMsgChange, clientNam
     if (sys === 'contador') return 'Industrial + contador de monedas'
     if (sys === 'moneda') return 'Moneda única'
     if (sys === 'acumulador') return 'Acumulador de monedas'
-    if (sys === 'basico') return 'Básico (sin mangueras ni pistolas)'
-    if (sys === 'medio') return 'Medio (con mangueras y pistolas)'
     return sys
   }
 
