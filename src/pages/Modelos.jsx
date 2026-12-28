@@ -18,7 +18,7 @@ function Modelos() {
     <section className="section" style={{ minHeight: '100vh' }}>
       <div className="sec-label">Catálogo</div>
       <h2 className="sec-title">Nuestros Modelos</h2>
-      <p className="sec-sub">Desde compactos dispensadores hasta estaciones multi-producto de alta capacidad.</p>
+      <p className="sec-sub">Desde compactos dispensadores hasta estaciones multi-producto de alta capacidad. Todos los precios incluyen IVA.</p>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '20px' }}>
         {Object.entries(MODELS).map(([key, model]) => (

@@ -77,7 +77,7 @@ function ModalPersonalizada({ onClose }) {
       txt += `- Salidas: ${config.outlets}\n`
       txt += `- Sistema: ${config.sys === 'arduino' ? 'Estándar básico' : 'Industrial'}\n`
       txt += `- Pantalla LCD: ${config.pantalla ? 'Si' : 'No'}\n`
-      if (totalPrice) txt += `- Precio estimado: $${totalPrice}\n`
+      if (totalPrice) txt += `- Precio estimado: $${totalPrice} (IVA incluido)\n`
       if (config.nota) txt += `\nNotas: ${config.nota}`
     }
 
@@ -369,7 +369,7 @@ function ModalPersonalizada({ onClose }) {
             <div style={{ height: '1px', background: 'var(--borde)', margin: '14px 0' }} />
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
               <span style={{ fontSize: '0.7rem', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gris)' }}>
-                Total estimado
+                Total (IVA incluido)
               </span>
               <span style={{
                 fontFamily: "'Black Ops One', cursive", fontSize: '2rem',

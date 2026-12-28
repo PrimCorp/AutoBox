@@ -36,7 +36,7 @@ function QuotePanel({ state, onNameChange, onPhoneChange, onMsgChange, clientNam
     txt += `- Medidas: ${medidasDe(model, state.outlets)}\n`
     txt += `- Salidas: ${state.outlets}\n`
     txt += `- Sistema: ${sysLabel(state.sys)}\n`
-    txt += `- Precio: $${price}\n`
+    txt += `- Precio: $${price} (IVA incluido)\n`
     if (clientMsg) txt += `\nNotas: ${clientMsg}`
     const num = '+593998130106'
     window.open(`https://wa.me/${num}?text=${encodeURIComponent(txt)}`, '_blank')
@@ -84,7 +84,7 @@ function QuotePanel({ state, onNameChange, onPhoneChange, onMsgChange, clientNam
       {price !== null && price !== undefined ? (
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '22px' }}>
           <span style={{ fontSize: '0.7rem', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--gris)' }}>
-            Total estimado
+            Total (IVA incluido)
           </span>
           <span style={{
             fontFamily: "'Black Ops One', cursive", fontSize: '2rem',
